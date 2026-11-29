@@ -3,7 +3,26 @@ function startGuessGame() {
     let userGuess;
 
     while (userGuess !== randomNumber) {
-        userGuess = Number(prompt("Угадай число от 1 до 100"));
+        const input = prompt("Угадай число от 1 до 100");
+
+        if (input === null) {
+            alert("Игра прервана");
+            return;
+        }
+
+        const trimmed = input.trim();
+
+        if (trimmed === '' || isNaN(Number(trimmed))) {
+            alert("Пожалуйста, введите число от 1 до 100");
+            continue;
+        }
+
+        userGuess = Number(trimmed);
+
+        if (userGuess < 1 || userGuess > 100) {
+            alert("Число должно быть от 1 до 100");
+            continue;
+        }
 
         if (userGuess === randomNumber) {
             alert("Вы угадали!");
@@ -19,7 +38,7 @@ function startMathGame() {
     const a = Math.floor(Math.random() * 10) + 1;
     const b = Math.floor(Math.random() * 10) + 1;
     const operationType = Math.floor(Math.random() * 4);
-    
+
     let result;
     let question;
 
@@ -33,11 +52,25 @@ function startMathGame() {
         question = `${a} * ${b}`;
         result = a * b;
     } else {
-        question = `${a * b} / ${b}`; 
+        question = `${a * b} / ${b}`;
         result = a;
     }
 
-    const userAnswer = Number(prompt(`Решите задачу: ${question}`));
+    const input = prompt(`Решите задачу: ${question}`);
+
+    if (input === null) {
+        alert("Игра прервана");
+        return;
+    }
+
+    const trimmed = input.trim();
+
+    if (trimmed === '' || isNaN(Number(trimmed))) {
+        alert("Пожалуйста, введите число");
+        return;
+    }
+
+    const userAnswer = Number(trimmed);
 
     if (userAnswer === result) {
         alert("Правильно! Молодец!");
@@ -48,6 +81,17 @@ function startMathGame() {
 
 function startReverseGame() {
     const text = prompt("Введите текст, который нужно перевернуть");
+
+    if (text === null) {
+        alert("Игра прервана");
+        return;
+    }
+
+    if (text.trim() === '') {
+        alert("Пожалуйста, введите текст");
+        return;
+    }
+
     const reversedText = text.split('').reverse().join('');
     alert(reversedText);
 }
