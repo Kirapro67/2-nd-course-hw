@@ -153,3 +153,100 @@ function formatDate(date) {
     return `Дата: ${d} ${m} ${y} — это ${w}.\nВремя: ${hh}:${mm}:${ss}`;
 }
 console.log(formatDate(new Date()));
+function startRPSGame() {
+    const choices = ["камень", "ножницы", "бумага"];
+    const aliases = {
+        "камень": "камень",
+        "ножницы": "ножницы",
+        "бумага": "бумага",
+        "rock": "камень",
+        "scissors": "ножницы",
+        "paper": "бумага"
+    };
+
+    const input = prompt("Выберите: камень, ножницы или бумага");
+
+    if (input === null) {
+        alert("Игра прервана");
+        return;
+    }
+
+    const userChoice = aliases[input.trim().toLowerCase()];
+
+    if (!userChoice) {
+        alert("Некорректный выбор. Введите: камень, ножницы или бумага.");
+        return;
+    }
+
+    const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+
+    let result;
+    if (userChoice === computerChoice) {
+        result = "Ничья!";
+    } else if (
+        (userChoice === "камень" && computerChoice === "ножницы") ||
+        (userChoice === "ножницы" && computerChoice === "бумага") ||
+        (userChoice === "бумага" && computerChoice === "камень")
+    ) {
+        result = "Вы победили!";
+    } else {
+        result = "Компьютер победил!";
+    }
+
+    alert(
+        `Ваш выбор: ${userChoice}\n` +
+        `Выбор компьютера: ${computerChoice}\n` +
+        `Результат: ${result}`
+    );
+}
+
+function startQuiz() {
+    const quiz = [
+        {
+            question: "Какой цвет небо?",
+            options: ["1. Красный", "2. Синий", "3. Зеленый"],
+            correctAnswer: 2
+        },
+        {
+            question: "Сколько дней в неделе?",
+            options: ["1. Шесть", "2. Семь", "3. Восемь"],
+            correctAnswer: 2
+        },
+        {
+            question: "Сколько у человека пальцев на одной руке?",
+            options: ["1. Четыре", "2. Пять", "3. Шесть"],
+            correctAnswer: 2
+        }
+    ];
+
+    let correctCount = 0;
+
+    for (let i = 0; i < quiz.length; i++) {
+        const questionText = quiz[i].question + '\n' + quiz[i].options.join('\n');
+        const userAnswer = Number(prompt(questionText));
+
+        if (userAnswer === quiz[i].correctAnswer) {
+            correctCount++;
+        }
+    }
+
+    alert(`Количество правильных ответов: ${correctCount}`);
+}
+
+function startColorGame() {
+    const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+
+    document.body.style.backgroundColor = randomColor;
+    document.documentElement.style.backgroundColor = randomColor;
+
+    document.querySelectorAll('.welcom, .games, .mini-games, .footer').forEach(section => {
+        section.style.backgroundColor = randomColor;
+    });
+
+    const card = document.querySelector('#game-6 .mini-games__card-content');
+    if (card) {
+        card.style.backgroundColor = randomColor;
+    }
+
+    alert('Новый цвет фона: ' + randomColor);
+}
